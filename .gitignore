@@ -1,0 +1,77 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+.tsup/
+.turbo/
+
+# Packed tarballs (npm pack)
+*.tgz
+
+# Tests & coverage
+coverage/
+.nyc_output/
+.vitest-cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & secrets (keep the example file)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc.local
+
+# Local databases & cache artifacts (SQLite adapter, tests, demos)
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+.cache/
+SQL_DATABASE*
+dump.rdb
+appendonly.aof
+
+# Next.js demo/docs app (if present in the repo)
+.next/
+out/
+next-env.d.ts
+.vercel/
+
+# Editors & IDEs
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Misc
+tmp/
+.tmp/
+*.local
+
+# NOTE: package-lock.json is intentionally NOT ignored — CI uses `npm ci`.

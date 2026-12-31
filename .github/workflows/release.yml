@@ -1,0 +1,46 @@
+name: Release
+
+# Opens/updates a "Version Packages" PR from pending changesets; merging that PR publishes to npm.
+# Publishing uses npm TRUSTED PUBLISHING (OIDC): no npm token is stored in GitHub.
+# Requires: npm CLI >= 11.5.1, Node >= 22.14, GitHub-hosted runner, and a trusted publisher configured
+# for this repo + workflow file name (release.yml) on npmjs.com.
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push the version commit / tags
+  pull-requests: write # open the "Version Packages" PR
+  id-token: write # OIDC token for npm trusted publishing + provenance
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Ensure npm supports trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - uses: changesets/action@v1
+        with:
+          version: npm run version
+          publish: npm run release
+          title: "chore: version packages"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

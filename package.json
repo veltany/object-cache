@@ -1,0 +1,101 @@
+{
+  "name": "@veltany/object-cache",
+  "version": "0.1.0-beta.0",
+  "description": "Enterprise-grade, type-safe object cache engine for Node.js: pluggable adapters (memory, Redis, SQLite), multi-tier caching, single-flight, circuit breakers, stale-while-revalidate, encryption/compression hooks and distributed invalidation.",
+  "license": "MIT",
+  "author": "Veltany",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/veltany/object-cache.git"
+  },
+  "homepage": "https://github.com/veltany/object-cache#readme",
+  "bugs": {
+    "url": "https://github.com/veltany/object-cache/issues"
+  },
+  "keywords": [
+    "cache",
+    "object-cache",
+    "redis",
+    "sqlite",
+    "typescript",
+    "multi-tier",
+    "stale-while-revalidate",
+    "single-flight",
+    "circuit-breaker",
+    "nextjs"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./redis": {
+      "types": "./dist/redis.d.ts",
+      "default": "./dist/redis.js"
+    },
+    "./sqlite": {
+      "types": "./dist/sqlite.d.ts",
+      "default": "./dist/sqlite.js"
+    },
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "default": "./dist/zod.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --exclude \"**/*.int.test.ts\"",
+    "test:integration": "vitest run .int.test.ts",
+    "check:package": "publint && attw --pack . --profile esm-only",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "ioredis": "^5.0.0",
+    "zod": "^3.23.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@veltany/inflight": "^1.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "ioredis": "^6.2.0",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

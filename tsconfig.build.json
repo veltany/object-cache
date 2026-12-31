@@ -1,0 +1,11 @@
+{
+  // Used by tsup for declaration generation: same rules, without tests.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.int.test.ts"]
+}

@@ -1,0 +1,27 @@
+{
+  // Editor + `npm run typecheck` (includes tests). The published build uses tsconfig.build.json.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "ESNext.Disposable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+
+    // Temporary, ONLY while you still have the old aliases (remove before publishing: aliases do not
+    // resolve for consumers and break the emitted .d.ts):
+    // "baseUrl": ".",
+    // "paths": { "@types": ["src/types"], "@error": ["src/core/lib/error"], "@hooks": ["src/hooks"], "@adapters": ["src/adapters"] }
+  },
+  "include": ["src"]
+}
