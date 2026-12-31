@@ -5,7 +5,7 @@ import { CircuitBreaker } from './src/core/lib/circuit.breaker';
 import { OperationContextFactory } from './src/core/lib/context';
 import { CacheError } from './src/core/lib/error';
 import { EnterpriseJsonSerializer,  ZodSchemaAdapter } from './src/core/lib/serialization';
-import { SingleFlight } from './src/core/lib/synchronization/SingleFlight';
+import { SingleFlight } from './src/core/lib/synchronization/singleFlight';
 import { CacheKey, EncodedEntry, OperationContext } from './src/types';
 
 describe('Enterprise Object Cache — Conformance Test Suites', () => {
