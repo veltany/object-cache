@@ -1,1 +1,0 @@
-{"version":3,"file":"clock.d.ts","sourceRoot":"","sources":["../../../../src/core/lib/runtime.execution/clock.ts"],"names":[],"mappings":"AAAA,OAAO,EACH,OAAO,EACP,MAAM,EACT,MAAM,kBAAkB,CAAC;AAE1B;;;;;;;GAOG;AACH,qBAAa,WAAY,YAAW,MAAM;IACxC;;OAEG;IACI,GAAG,IAAI,OAAO;IAIrB;;OAEG;IACI,SAAS,IAAI,MAAM;CAK3B"}

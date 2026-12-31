@@ -6,9 +6,9 @@ import { defineConfig } from 'tsup';
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
-    redis: 'src/redis.ts',
-    sqlite: 'src/sqlite.ts',
-    zod: 'src/zod.ts',
+    redis: 'src/adapters/redis/RedisAdapter.ts',
+    sqlite: 'src/adapters/sqlite/SQLiteAdapter.ts',
+  //  zod: 'src/zod.ts',
   },
   format: ['esm'],
   target: 'node20',
