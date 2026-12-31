@@ -215,8 +215,10 @@ export class OperationContextFactory implements IOperationContextFactory {
       // Return a non-aborted signal as a safe default
       return new AbortController().signal;
     }
-    if (signals.length === 1) {
-      return signals[0];
+   
+      const first = signals[0];
+    if (signals.length === 1 && first !== undefined) {
+      return first;
     }
 
     // Use native AbortSignal.any if supported by the runtime (Node.js 20+ / modern browsers)

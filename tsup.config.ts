@@ -13,7 +13,7 @@ export default defineConfig({
   format: ['esm'],
   target: 'node20',
   platform: 'node',
-  dts: true,
+  dts: false,
   sourcemap: true,
   clean: true,
   splitting: true, // shared chunks ⇒ one copy of CacheError etc.

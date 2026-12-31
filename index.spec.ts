@@ -4,7 +4,7 @@ import { MemoryAdapter } from './src/adapters/memory/Memory.Adapter';
 import { CircuitBreaker } from './src/core/lib/circuit.breaker';
 import { OperationContextFactory } from './src/core/lib/context';
 import { CacheError } from './src/core/lib/error';
-import { EnterpriseJsonSerializer, SchemaAdapter as ZodSchemaAdapter } from './src/core/lib/serialization';
+import { EnterpriseJsonSerializer,  ZodSchemaAdapter } from './src/core/lib/serialization';
 import { SingleFlight } from './src/core/lib/synchronization/SingleFlight';
 import { CacheKey, EncodedEntry, OperationContext } from './src/types';
 

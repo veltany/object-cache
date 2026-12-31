@@ -109,9 +109,14 @@ export function headerFromWire(bytes: Bytes): EntryHeader {
 
   const magic = bytes[offset++];
   if (magic !== 0x43) {
-    throw new CacheError(`Invalid wire header magic byte: 0x${magic.toString(16)}`, 'SERIALIZATION_FAILED', { retryable: false });
+    throw new CacheError(`Invalid wire header magic byte: 0x${magic?.toString(16)}`, 'SERIALIZATION_FAILED', { retryable: false });
   }
-  const formatVersion = bytes[offset++];
+ 
+
+    const formatVersion = bytes[offset++];
+  if (formatVersion === undefined) {
+    throw new CacheError('Invalid wire header: missing format version', 'SERIALIZATION_FAILED', { retryable: false });
+  }
 
   const schemaVersion = view.getUint32(offset, false);
   offset += 4;
