@@ -8,7 +8,7 @@ export default defineConfig({
     index: 'src/index.ts',
     redis: 'src/adapters/redis/RedisAdapter.ts',
     sqlite: 'src/adapters/sqlite/SQLiteAdapter.ts',
-  //  zod: 'src/zod.ts',
+     zod: 'src/schema/zod.ts',
   },
   format: ['esm'],
   target: 'node20',
