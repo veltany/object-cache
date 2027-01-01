@@ -1,15 +1,14 @@
 // index.ts
 
 /** Object Cache In-built Adapters */
-//export * from "./adapters";
+export { MemoryAdapter} from "./adapters/memory/MemoryAdapter"
 
 
 // LIB
 export * from "./core/CacheEngine";
 /**  Provides Capability-based sharing of a global cache engine. */
 export { createCacheScope } from "./core/lib/scoped-cache";
-/** Schema adapter for Zod */
-export { ZodSchemaAdapter } from "./core/lib/serialization/schema";
+
 export { TierOrchestrator, type TierOrchestratorOptions } from "./core/lib/tier-orchestrator";
 // cahe error instance
 export { CacheError } from "./core/lib/error";

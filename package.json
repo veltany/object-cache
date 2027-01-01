@@ -37,12 +37,12 @@
       "default": "./dist/index.js"
     },
     "./redis": {
-      "types": "./dist/adapters/RedisAdapter.d.ts",
-      "default": "./dist/adapters/RedisAdapter.js"
+      "types": "./dist/adapters/redis/RedisAdapter.d.ts",
+      "default": "./dist/adapters/redis/RedisAdapter.js"
     },
     "./sqlite": {
-      "types": "./dist/adapters/SQLiteAdapter.d.ts",
-      "default": "./dist/adapters/SQLiteAdapter.js"
+      "types": "./dist/adapters/sqlite/SQLiteAdapter.d.ts",
+      "default": "./dist/adapters/sqlite/SQLiteAdapter.js"
     },
     "./zod": {
       "types": "./dist/schema/zod.d.ts",

@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { MemoryAdapter } from './src/adapters/memory/Memory.Adapter';
+import { MemoryAdapter } from './src/adapters/memory/MemoryAdapter';
 import { CircuitBreaker } from './src/core/lib/circuit.breaker';
 import { OperationContextFactory } from './src/core/lib/context';
 import { CacheError } from './src/core/lib/error';
-import { EnterpriseJsonSerializer,  ZodSchemaAdapter } from './src/core/lib/serialization';
+import { EnterpriseJsonSerializer,   } from './src/core/lib/serialization';
 import { SingleFlight } from './src/core/lib/synchronization/singleFlight';
 import { CacheKey, EncodedEntry, OperationContext } from './src/types';
+import {  ZodSchemaAdapter } from './src/schema/zod';
 
 describe('Enterprise Object Cache — Conformance Test Suites', () => {
   let ctxFactory: OperationContextFactory;
