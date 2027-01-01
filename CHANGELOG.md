@@ -1,5 +1,11 @@
 # @veltany/object-cache
 
+## 0.1.1
+
+### Patch Changes
+
+- [`2a7ad38`](https://github.com/veltany/object-cache/commit/2a7ad380b01896722610acd2695a82b7acdb4159) Thanks [@veltany](https://github.com/veltany)! - export public type contracts including ITypedCache
+
 ## 0.1.0
 
 ### Patch Changes
