@@ -1,6 +1,6 @@
 {
   "name": "@veltany/object-cache",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Enterprise-grade, type-safe object cache engine for Node.js: pluggable adapters (memory, Redis, SQLite), multi-tier caching, single-flight, circuit breakers, stale-while-revalidate, encryption/compression hooks and distributed invalidation.",
   "license": "MIT",
   "author": "Veltany",
