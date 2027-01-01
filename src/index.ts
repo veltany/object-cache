@@ -1,23 +1,33 @@
 // index.ts
 
+
+
+
+// Core runtime & orchestration
+export {
+  CacheEngine,
+  CacheEngineBuilder,
+} from "./core/CacheEngine";
+export { createCacheScope,  } from "./core/lib/scoped-cache"; //  Provides Capability-based sharing of a global cache engine.
+export { TierOrchestrator, type TierOrchestratorOptions } from "./core/lib/tier-orchestrator";
+export { CacheError } from "./core/lib/error"; // Cache error instance
+
 /** Object Cache In-built Adapters */
 export { MemoryAdapter} from "./adapters/memory/MemoryAdapter"
 
 
-// LIB
-export * from "./core/CacheEngine";
-/**  Provides Capability-based sharing of a global cache engine. */
-export { createCacheScope } from "./core/lib/scoped-cache";
-
-export { TierOrchestrator, type TierOrchestratorOptions } from "./core/lib/tier-orchestrator";
-// cahe error instance
-export { CacheError } from "./core/lib/error";
-
 /** Types Contract */
-export * from "./types/engine.types"; // Crucial: Users need ICacheAdapter
+export type {
+  ICacheAdapter,
+  ITypedCache,
+  TierSpec,
+  CacheEngineConfig,
+  ExtendedCacheEngineConfig,
+  // ...other consumer contracts 
+} from "./types";
 
 
-// helpers and utils
+// Helpers and Utilities
 export { singleton } from "./core/lib/utils";
 export { generateCacheKey } from "./utils/generateCacheKey";
 

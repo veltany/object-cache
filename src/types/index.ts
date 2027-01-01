@@ -1,4 +1,4 @@
-// app/lib/cache/types.ts
+// src/types/index.ts
 
 export * from "./engine.types";
 // external shared types
