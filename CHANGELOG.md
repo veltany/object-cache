@@ -1,5 +1,12 @@
 # @veltany/object-cache
 
+## 0.1.2
+
+### Patch Changes
+
+- [`3f40ae6`](https://github.com/veltany/object-cache/commit/3f40ae66e5a5c28746a6a13c7064850cf5175680) Thanks [@veltany](https://github.com/veltany)! - introduced autoStart: boolean to ExtendedCacheEnginConfig
+  introduced createCache to create ITypedCache out of box with defaults.
+
 ## 0.1.1
 
 ### Patch Changes
