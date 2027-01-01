@@ -63,10 +63,17 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true});require('node:fs').rmSync('docs-site',{recursive:true,force:true})\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude \"**/*.int.test.ts\"",
-    "test:integration": "vitest run .int.test.ts  --passWithNoTests",
+    "test:watch": "vitest --exclude \"**/*.int.test.ts\"",
+    "test:coverage": "vitest run --coverage --exclude \"**/*.int.test.ts\"",
+    "docs": "typedoc",
+    "docs:check": "typedoc --emit none",
+    "docs:serve": "npm run docs && npx --yes serve docs-site",
     "check:package": "publint && attw --pack . --profile esm-only",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check:package && npm run docs:check",
+    "test:integration": "vitest run .int.test.ts  --passWithNoTests",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "changeset publish",
@@ -84,7 +91,6 @@
       "optional": true
     }
   },
-  "dependencies": {},
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/changelog-github": "^2.0.1",
@@ -94,6 +100,7 @@
     "ioredis": "^6.2.0",
     "publint": "^0.3.25",
     "tsup": "^9.0.0",
+    "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"

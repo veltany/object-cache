@@ -120,21 +120,7 @@ function resolveSettings(config: ExtendedCacheEngineConfig): ResolvedSettings {
   };
 }
 
-// function sameDefinition(a: ExtendedNamespaceDefinition<unknown>, b: ExtendedNamespaceDefinition<unknown>): boolean {
-//   if (a === b) return true;
-//   const hooksA = [...(a.hooks ?? [])].sort().join('|');
-//   const hooksB = [...(b.hooks ?? [])].sort().join('|');
-//   return (
-//     a.schemaVersion === b.schemaVersion &&
-//     a.schema === b.schema &&
-//     a.serializerId === b.serializerId &&
-//     a.sensitivity === b.sensitivity &&
-//     a.backend === b.backend &&
-//     a.maxValueBytes === b.maxValueBytes &&
-//     a.multiTenant === b.multiTenant &&
-//     hooksA === hooksB
-//   );
-// }
+
 
 
 function definitionDiff(a: ExtendedNamespaceDefinition<unknown>, b: ExtendedNamespaceDefinition<unknown>): string[] {
@@ -748,20 +734,4 @@ export class CacheEngineBuilder implements ICacheEngineBuilder {
     }
     return new CacheEngine(config as ExtendedCacheEngineConfig);
   }
-}
-
-/** Helper constructors for fetcher results. */
-export function fetched<T>(
-  value: T,
-  overrides?: { readonly ttlMs?: number; readonly staleTtlMs?: number; readonly tags?: readonly Tag[] },
-): { readonly kind: 'value'; readonly value: T; readonly ttlMs?: number; readonly staleTtlMs?: number; readonly tags?: readonly Tag[] } {
-  return { kind: 'value', value, ...definedOnly(overrides) };
-}
-
-export function notFound<T = never>(): { readonly kind: 'not-found' } & { readonly _t?: T } {
-  return { kind: 'not-found' };
-}
-
-export function uncacheable<T>(value: T): { readonly kind: 'uncacheable'; readonly value: T } {
-  return { kind: 'uncacheable', value };
 }

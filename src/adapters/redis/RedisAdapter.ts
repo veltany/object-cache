@@ -1,3 +1,6 @@
+
+/** @module @veltany/object-cache/redis */
+
 import type { ClusterNode, ClusterOptions, RedisOptions } from 'ioredis';
 import { Cluster, Redis } from 'ioredis';
 import { createHash, randomUUID } from 'node:crypto';

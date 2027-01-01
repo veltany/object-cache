@@ -33,6 +33,7 @@ export { CompressionCacheHook} from "./hooks/compression/CompressionCache.Hook"
 // Helpers and Utilities
 export { singleton } from "./core/lib/utils";
 export { generateCacheKey } from "./utils/generateCacheKey";
+export { fetched, notFound, uncacheable} from "./utils/fetchResultConstructors"
 export { createCache, type CreateCacheOptions , type CreatedCache} from "./utils/createCache"
 
 import { CacheEngine, CacheEngineBuilder } from "./core/CacheEngine";

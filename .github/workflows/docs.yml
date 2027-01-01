@@ -1,0 +1,70 @@
+name: Docs
+
+# Builds the TypeDoc site from the source's TSDoc + docs/guides and publishes it to GitHub Pages.
+# Pull requests only VALIDATE the docs (broken links fail); pushes to main also DEPLOY.
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        "src/**",
+        "docs/**",
+        "typedoc.json",
+        "README.md",
+        "package.json",
+        "tsconfig*.json",
+        ".github/workflows/docs.yml",
+      ]
+  pull_request:
+    paths:
+      [
+        "src/**",
+        "docs/**",
+        "typedoc.json",
+        "README.md",
+        "tsconfig*.json",
+        ".github/workflows/docs.yml",
+      ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate docs (broken links fail the build)
+        run: npm run docs:check
+      - name: Build site (source links pinned to this commit)
+        run: npm run docs -- --gitRevision ${{ github.sha }}
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs-site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # deploy to Pages
+      id-token: write # verify the deployment origin
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

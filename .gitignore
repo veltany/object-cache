@@ -74,4 +74,9 @@ tmp/
 .tmp/
 *.local
 
+
+#docs
+docs-site/
+
 # NOTE: package-lock.json is intentionally NOT ignored — CI uses `npm ci`.
+

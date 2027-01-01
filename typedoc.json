@@ -1,5 +1,46 @@
 {
   "$schema": "https://typedoc.org/schema.json",
 
-  "entryPoints": ["./src", ]
+  // ── What to document ─────────────────────────────────────────────────────
+  // One entry per PUBLIC entry point (must match tsup.config.ts). TODO: adjust paths to our tree.
+  "entryPoints": [
+    "src/index.ts",
+    "src/adapters/redis/RedisAdapter.ts",
+    "src/adapters/sqlite/SQLiteAdapter.ts",
+    "src/schema/zod.ts"
+  ],
+  "entryPointStrategy": "resolve",
+  "tsconfig": "tsconfig.build.json",
+  "exclude": ["**/*.test.ts", "**/*.spec.ts", "**/node_modules/**"],
+  "excludeInternal": true,   // hides anything tagged @internal
+  "excludePrivate": true,
+  "excludeExternals": true,
+
+  // ── Site ─────────────────────────────────────────────────────────────────
+  "name": "@veltany/object-cache",
+  "includeVersion": true,
+  "readme": "README.md",                    // the README is the home page
+  "projectDocuments": ["docs/guides/*.md"], // hand-written guides (few, stable)
+  "out": "docs-site",
+  "githubPages": true,                      // writes .nojekyll
+  "hostedBaseUrl": "https://veltany.github.io/object-cache/",
+  "searchInComments": true,
+  "searchInDocuments": true,
+  "sort": ["documents-first", "kind", "alphabetical"],
+  "navigationLinks": {
+    "GitHub": "https://github.com/veltany/object-cache",
+    "npm": "https://www.npmjs.com/package/@veltany/object-cache"
+  },
+  "sidebarLinks": {
+    "Changelog": "https://github.com/veltany/object-cache/blob/main/CHANGELOG.md",
+    "Report an issue": "https://github.com/veltany/object-cache/issues"
+  },
+  // "Source" links on every symbol. CI overrides {revision} with the exact commit so links never rot.
+  "sourceLinkTemplate": "https://github.com/veltany/object-cache/blob/{gitRevision}/{path}#L{line}",
+  "gitRevision": "main",
+
+  // ── Keep docs honest, cheaply ────────────────────────────────────────────
+  // Broken {@link}s fail the build; missing comments do NOT (ratchet up later if you like).
+  "validation": { "invalidLink": true, "notExported": false, "notDocumented": false },
+  "treatValidationWarningsAsErrors": true
 }
