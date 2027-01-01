@@ -507,6 +507,9 @@ export class CacheEngine implements ICacheEngine, EngineInternals {
    * work (SWR refreshes) is also accepted while draining so queued refreshes can finish.
    */
   public async admit<R>(operation: () => Promise<R>, priority?: OperationContext['priority']): Promise<R> {
+   
+    if (this._state === 'created' && this.config.autoStart) await this.start();
+   
     const s = this._state;
     if (!(s === 'ready' || s === 'degraded' || (priority === 'background' && s === 'draining'))) {
       throw new CacheError(`Cache engine is ${s}`, 'ENGINE_NOT_READY', { retryable: s === 'starting' });

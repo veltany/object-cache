@@ -59,6 +59,10 @@ export interface ExtendedCacheEngineConfig extends CacheEngineConfig {
 'replace': always hot-swaps the definition, so a schema you edit takes effect without restarting. Handles created earlier keep working with the old one.
 'strict': the old behaviour, which requires the same schema instance. */
   readonly namespaceRedefinition?: 'reuse' | 'replace' | 'strict';
+
+  /** Auto start at first use instead of await start() */
+
+  readonly autoStart?: boolean
 }
 
 

@@ -30,6 +30,7 @@ export type {
 // Helpers and Utilities
 export { singleton } from "./core/lib/utils";
 export { generateCacheKey } from "./utils/generateCacheKey";
+export { createCache, type CreateCacheOptions} from "./utils/createCache"
 
 import { CacheEngine, CacheEngineBuilder } from "./core/CacheEngine";
 import { ExtendedCacheEngineConfig } from "./types";

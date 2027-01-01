@@ -1,3 +1,6 @@
+
+// src/types/shared.types.ts
+
 /**
  * @packageDocumentation
  *
