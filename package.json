@@ -84,9 +84,7 @@
       "optional": true
     }
   },
-  "dependencies": {
-    "@veltany/inflight": "^1.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/changelog-github": "^2.0.1",
