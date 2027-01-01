@@ -1,4 +1,4 @@
-import { CacheError } from "./../../core/lib/error";
+import { CacheError } from "../../core/lib/error";
 import {
     AdapterCapabilities,
     AdapterHealth,
@@ -13,7 +13,7 @@ import {
     IScannableAdapter,
     OperationContext,
     WriteOutcome
-} from "./../../types";
+} from "../../types";
 
 /**
  * Internal storage record holding the encoded entry, expiration timestamp,
